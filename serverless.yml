@@ -377,6 +377,25 @@ functions:
           authorizer:
             name: cognitoJwt
 
+  extractDraft:
+    handler: functions/drafts/extract.handler
+    timeout: 15
+    events:
+      - httpApi:
+          path: /drafts/{draftId}/extract
+          method: post
+          authorizer:
+            name: cognitoJwt
+
+  convertDraft:
+    handler: functions/drafts/convert.handler
+    events:
+      - httpApi:
+          path: /drafts/{draftId}/convert
+          method: post
+          authorizer:
+            name: cognitoJwt
+
   generateAdvisorTips:
     handler: functions/advisor/generate.handler
     timeout: 15
